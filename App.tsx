@@ -9,6 +9,7 @@ import BloodModule from './pages/BloodModule';
 import KindKart from './pages/KindKart';
 import Stories from './pages/Stories';
 import Contact from './pages/Contact';
+import JudgesPanel from './pages/JudgesPanel';
 import { AccessibilitySettings } from './types';
 
 const ScrollToTop = () => {
@@ -56,6 +57,7 @@ function App() {
               <Route path="/kindkart" element={<KindKart />} />
               <Route path="/stories" element={<Stories />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/judges" element={<JudgesPanel />} />
             </Routes>
           </main>
           <Footer />

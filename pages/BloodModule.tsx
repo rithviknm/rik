@@ -4,15 +4,36 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Card, FlipCard } from '../components/UI';
 import { BLOOD_COMPATIBILITY, MYTHS_VS_FACTS } from '../constants';
 import { BloodType } from '../types';
+import { addDonor } from '../services/supabaseService';
 
 const DonateForm = () => {
     const [submitted, setSubmitted] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
     
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        // Here you would typically send data to a backend
-        console.log("Donor form submitted");
-        setSubmitted(true);
+        setError(null);
+        setLoading(true);
+
+        const formData = new FormData(e.currentTarget);
+        const donorData = {
+            name: formData.get('name') as string,
+            email: formData.get('email') as string,
+            blood_type: formData.get('blood_type') as string,
+            city: formData.get('city') as string,
+            // Handle empty date
+            last_donation_date: (formData.get('last_donation_date') as string) || null,
+        };
+        
+        const { error } = await addDonor(donorData);
+        setLoading(false);
+
+        if (error) {
+            setError('Submission failed: ' + error.message);
+        } else {
+            setSubmitted(true);
+        }
     };
 
     if(submitted) {
@@ -26,21 +47,24 @@ const DonateForm = () => {
         <Card className="p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
-                    <input type="text" placeholder="Full Name" required className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan" />
-                    <input type="email" placeholder="Email Address" required className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan" />
+                    <input name="name" type="text" placeholder="Full Name" required className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan" />
+                    <input name="email" type="email" placeholder="Email Address" required className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan" />
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
-                    <select required className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan">
+                    <select name="blood_type" required className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan">
                         <option value="">Select Blood Type</option>
                         {Object.values(BloodType).map(bt => <option key={bt} value={bt}>{bt}</option>)}
                     </select>
-                    <input type="text" placeholder="City / Location" required className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan" />
+                    <input name="city" type="text" placeholder="City / Location" required className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan" />
                 </div>
                  <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Donation Date (if any)</label>
-                    <input type="date" className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan" />
+                    <input name="last_donation_date" type="date" className="w-full px-4 py-3 rounded-md bg-gray-100 dark:bg-gray-700 border-transparent focus:border-brand-cyan focus:ring-brand-cyan" />
                 </div>
-                <Button type="submit" variant="accent" className="w-full">Become a Donor</Button>
+                {error && <p className="text-red-500 text-center">{error}</p>}
+                <Button type="submit" variant="accent" className="w-full" disabled={loading}>
+                    {loading ? 'Submitting...' : 'Become a Donor'}
+                </Button>
             </form>
         </Card>
     );

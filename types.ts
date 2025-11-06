@@ -49,3 +49,24 @@ export interface AccessibilityContextType {
   accessibility: AccessibilitySettings;
   setAccessibility: React.Dispatch<React.SetStateAction<AccessibilitySettings>>;
 }
+
+export interface Judge {
+    id: string; // Comes from Supabase Auth
+    email: string;
+}
+
+export interface Project {
+    id: number;
+    name: string;
+    description: string;
+}
+
+export interface Score {
+    id: number;
+    project_id: number;
+    judge_id: string;
+    innovation: number;
+    impact: number;
+    presentation: number;
+    feedback: string;
+}
