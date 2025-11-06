@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drop of Hope Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-blue': '#0A4D68',
+              'brand-cyan': '#088395',
+              'brand-teal': '#05BFDB',
+              'brand-light': '#F5F5F5',
+              'brand-accent': '#FF6F61',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'glow': 'glow 2.5s ease-in-out infinite',
+              'shake': 'shake 0.5s ease-in-out',
+              'float-out': 'floatOut 1.5s ease-in-out forwards',
+              'beat': 'beat 1.5s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0 },
+                '100%': { opacity: 1 },
+              },
+              glow: {
+                '0%, 100%': { filter: 'drop-shadow(0 0 5px rgba(255, 111, 97, 0.4))' },
+                '50%': { filter: 'drop-shadow(0 0 15px rgba(255, 111, 97, 0.8))' },
+              },
+              beat: {
+                '0%, 100%': { transform: 'scale(1)' },
+                '10%': { transform: 'scale(0.95)' },
+                '30%': { transform: 'scale(1.1)' },
+                '50%': { transform: 'scale(1)' },
+              },
+              shake: {
+                '0%, 100%': { transform: 'translateX(0)' },
+                '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-5px) rotate(-2deg)' },
+                '20%, 40%, 60%, 80%': { transform: 'translateX(5px) rotate(2deg)' },
+              },
+              floatOut: {
+                '0%': { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                '100%': { transform: 'translateY(-100px) rotate(20deg)', opacity: 0 },
+              }
+            },
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-brand-light text-gray-800">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
